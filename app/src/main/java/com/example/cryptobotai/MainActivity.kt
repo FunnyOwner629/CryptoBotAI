@@ -170,7 +170,36 @@ suspend fun fetchPrices(): List<CryptoCoin> =
       private val CryptoProColors = darkColorScheme(
     primary = Color(0xFF00E5A0),
     onPrimary = Color(0xFF002A1E),
-    secondary = Color(0xFF80CBC4
+    secondary = Color(0xFF80CBC4),
+    background = Color(0xFF080D12),
+    surface = Color(0xFF121B24),
+    surfaceVariant = Color(0xFF1C2933),
+    onBackground = Color(0xFFF0F5F4),
+    onSurface = Color(0xFFF0F5F4),
+    error = Color(0xFFFF6B6B)
+)
+
+      private val CryptoProTypography = Typography(
+    headlineLarge = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 30.sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.Bold,
+        fontSize = 23.sp
+    ),
+    titleMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 18.sp
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = FontFamily.SansSerif,
+        fontSize = 14.sp
+    )
+)
                       
              class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
