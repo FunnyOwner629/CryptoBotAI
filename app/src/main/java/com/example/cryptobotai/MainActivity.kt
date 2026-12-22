@@ -41,12 +41,13 @@ data class Trade(
 private fun money(value: Double): String =
     String.format(Locale.US, "%,.4f", value)
 
-private fun priceText(value: Double): String =
-    String.format(
-        Locale.US,
-        "%,.${if (value < 1.0) 6 else 2}f",
-        value
-    )
+private fun priceText(value: Double): String {
+    return if (value < 1.0) {
+        String.format(Locale.US, "%,.6f", value)
+    } else {
+        String.format(Locale.US, "%,.2f", value)
+    }
+}
 
 class PaperBot {
     var cash by mutableDoubleStateOf(1.0)
