@@ -217,6 +217,36 @@ fun CryptoBotProScreen() {
 
     val bot = remember { PaperBot() }
 
+        val context = androidx.compose.ui.platform.LocalContext.current
+
+    val backgroundPrefs = remember {
+        context.getSharedPreferences(
+            "crypto_settings",
+            android.content.Context.MODE_PRIVATE
+        )
+    }
+
+    var backgroundEnabled by remember {
+        mutableStateOf(
+            backgroundPrefs.getBoolean("enabled", false)
+        )
+    }
+
+    var batteryMode by remember {
+        mutableStateOf(
+            BatteryMode.valueOf(
+                backgroundPrefs.getString("mode", "BALANCED")
+                    ?: "BALANCED"
+            )
+        )
+    }
+
+    var wifiOnly by remember {
+        mutableStateOf(
+            backgroundPrefs.getBoolean("wifi_only", false)
+        )
+    }
+
     var running by remember {
         mutableStateOf(false)
     }
@@ -430,6 +460,124 @@ fun CryptoBotProScreen() {
 
                             Text(
                                 "Samples collected while the app is open.",
+                                style = MaterialTheme.typography.bodySmall
+                            )
+                        }
+                    }
+                }
+
+                                item {
+                    HorizontalDivider()
+
+                    Text(
+                        "Background Monitoring",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold
+                    )
+
+                    Spacer(Modifier.height(8.dp))
+
+                    Card {
+                        Column(
+                            modifier = Modifier.padding(16.dp),
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    "Enable background monitoring",
+                                    modifier = Modifier.weight(1f)
+                                )
+
+                                Switch(
+                                    checked = backgroundEnabled,
+                                    onCheckedChange = { enabled ->
+                                        backgroundEnabled = enabled
+
+                                        backgroundPrefs.edit()
+                                            .putBoolean("enabled", enabled)
+                                            .apply()
+
+                                        if (enabled) {
+                                            CryptoBackgroundScheduler.start(
+                                                context,
+                                                batteryMode,
+                                                wifiOnly
+                                            )
+                                        } else {
+                                            CryptoBackgroundScheduler.stop(context)
+                                        }
+                                    }
+                                )
+                            }
+
+                            Text(
+                                "Battery-saving mode",
+                                fontWeight = FontWeight.Bold
+                            )
+
+                            BatteryMode.entries.forEach { mode ->
+                                Row(
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    RadioButton(
+                                        selected = batteryMode == mode,
+                                        onClick = {
+                                            batteryMode = mode
+
+                                            backgroundPrefs.edit()
+                                                .putString("mode", mode.name)
+                                                .apply()
+
+                                            if (backgroundEnabled) {
+                                                CryptoBackgroundScheduler.start(
+                                                    context,
+                                                    batteryMode,
+                                                    wifiOnly
+                                                )
+                                            }
+                                        }
+                                    )
+
+                                    Text(
+                                        "${mode.name} - ${mode.intervalMinutes} minutes"
+                                    )
+                                }
+                            }
+
+                            Row(
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Text(
+                                    "Wi-Fi only",
+                                    modifier = Modifier.weight(1f)
+                                )
+
+                                Switch(
+                                    checked = wifiOnly,
+                                    onCheckedChange = { enabled ->
+                                        wifiOnly = enabled
+
+                                        backgroundPrefs.edit()
+                                            .putBoolean("wifi_only", enabled)
+                                            .apply()
+
+                                        if (backgroundEnabled) {
+                                            CryptoBackgroundScheduler.start(
+                                                context,
+                                                batteryMode,
+                                                wifiOnly
+                                            )
+                                        }
+                                    }
+                                )
+                            }
+
+                            Text(
+                                "Background updates may be delayed " +
+                                "by Android to conserve battery.",
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
