@@ -13,6 +13,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
@@ -163,8 +166,13 @@ suspend fun fetchPrices(): List<CryptoCoin> =
             connection.disconnect()
         }
     }
-
-    class MainActivity : ComponentActivity() {
+    
+      private val CryptoProColors = darkColorScheme(
+    primary = Color(0xFF00E5A0),
+    onPrimary = Color(0xFF002A1E),
+    secondary = Color(0xFF80CBC4
+                      
+             class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
@@ -235,9 +243,10 @@ fun CryptoBotProScreen() {
         }
     }
 
-    MaterialTheme(
-        colorScheme = darkColorScheme()
-    ) {
+   MaterialTheme(
+    colorScheme = CryptoProColors,
+    typography = CryptoProTypography
+) {
         Scaffold(
             topBar = {
                 TopAppBar(
